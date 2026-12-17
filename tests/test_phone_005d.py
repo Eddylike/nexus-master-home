@@ -13,9 +13,9 @@ sys.path.insert(0, str(ROOT))
 from nexus import phone_actions as pa  # noqa: E402
 
 MDNS = ("List of discovered mdns services\n"
-        "adb-249ac5d7-ce0m6u\t_adb-tls-connect._tcp\t192.0.2.56:38041\n"
-        "adb-deadbeef-xx\t_adb-tls-connect._tcp\t192.0.2.99:40000\n"
-        "adb-249ac5d7-ce0m6u\t_adb-tls-pairing._tcp\t192.0.2.56:41111\n")
+        "adb-249ac5d7-ce0m6u\t_adb-tls-connect._tcp\t192.168.1.56:38041\n"
+        "adb-deadbeef-xx\t_adb-tls-connect._tcp\t192.168.1.99:40000\n"
+        "adb-249ac5d7-ce0m6u\t_adb-tls-pairing._tcp\t192.168.1.56:41111\n")
 
 
 class Base(unittest.TestCase):
@@ -84,7 +84,7 @@ class Reconnect(Base):
         self.assertEqual(len(md), 2)  # pairing-Dienst ignoriert
         c = pa.reconnect_candidates(md, {"serialno": "249ac5d7"})
         # Tailscale :5555 zuerst, danach LAN/mDNS (38041) und derselbe Port auf der Tailscale-IP.
-        self.assertEqual(c, ["192.0.2.10:5555", "192.0.2.56:38041", "192.0.2.10:38041"])
+        self.assertEqual(c, ["192.0.2.10:5555", "192.168.1.56:38041", "192.0.2.10:38041"])
         self.assertEqual(
             pa.reconnect_candidates([], {"serialno": "249ac5d7", "last_port": 38041}),
             ["192.0.2.10:5555", "192.0.2.10:38041"],
@@ -127,10 +127,10 @@ class Reconnect(Base):
         )
         with patch.object(pa, "_run", side_effect=run):
             r = pa.reconnect_once()
-        self.assertEqual(r, {"success": True, "endpoint": "192.0.2.56:38041"})
+        self.assertEqual(r, {"success": True, "endpoint": "192.168.1.56:38041"})
         self.assertEqual(calls[0], ["mdns", "services"])
         self.assertEqual(calls[1], ["connect", "192.0.2.10:5555"])
-        self.assertEqual(calls[2], ["connect", "192.0.2.56:38041"])
+        self.assertEqual(calls[2], ["connect", "192.168.1.56:38041"])
 
     def test_blocked_no_mdns(self):
         # Ohne konfiguriertes :5555, ohne last_port und ohne mDNS bleibt NO_MDNS erhalten.

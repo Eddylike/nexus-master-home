@@ -29,7 +29,7 @@ MAX_ATTEMPTS = 5
 MAX_DEVICES = 5
 _LOCK = threading.RLock()
 _NETS = tuple(ipaddress.ip_network(n) for n in (
-    "127.0.0.0/8", "::1/128", "192.0.2.12/16", "10.0.0.0/8", "172.16.0.0/12", "192.0.2.11/10", "fd7a:115c:a1e0::/48"))
+    "127.0.0.0/8", "::1/128", "192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12", "100.64.0.0/10", "fd7a:115c:a1e0::/48"))
 _PROXY = ("x-forwarded-for", "x-forwarded-host", "forwarded", "via", "x-real-ip", "cf-connecting-ip",
           "tailscale-user-login", "x-tailscale-funnel-request")
 

@@ -38,7 +38,7 @@ class PairedAppLinkTests(unittest.TestCase):
         self.addCleanup(L._PAIRED_SEEN.clear)
 
     def _get_sync(self, headers):
-        return L.handle("GET", "/api/nexus-os/sync", "192.0.2.56", headers, qs={"since": ["0"]})
+        return L.handle("GET", "/api/nexus-os/sync", "192.168.1.56", headers, qs={"since": ["0"]})
 
     def test_anonymous_poll_is_not_a_link(self):
         self.assertEqual(self._get_sync({})[0], 200)
@@ -67,7 +67,7 @@ class PairedAppLinkTests(unittest.TestCase):
         self.assertIsNotNone(L.paired_contact_get())
 
     def test_heartbeat_alone_is_not_a_link(self):
-        code, _ = L.handle("POST", "/api/nexus-os/device", "192.0.2.56", {}, body={"battery": 50})
+        code, _ = L.handle("POST", "/api/nexus-os/device", "192.168.1.56", {}, body={"battery": 50})
         self.assertEqual(code, 200)
         self.assertIsNone(nexus_os._paired_app_link())
 
